@@ -1,0 +1,132 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Разряды по плаванию</title>
+<meta name="claude:search" content="Приложение с нормативами разрядов по плаванию ЕВСК для бассейнов 25 и 50 м. Можно определить разряд по своему времени, перевести время между бассейнами 50 м, 25 м и 25 ярдов и прочитать новости плавания. Оформлено в цветах бассейна.">
+<style>
+:root{--bg:#eef6f8;--s:#fff;--t:#0c2e3d;--m:#4d6b78;--a:#006f8e;--on:#fff;--l:#c5dde4;--r:#e2483d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#071c26;--s:#0e2b38;--t:#e4f3f7;--m:#93b5c1;--a:#4fc3dc;--on:#06202a;--l:#21495a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#071c26;--s:#0e2b38;--t:#e4f3f7;--m:#93b5c1;--a:#4fc3dc;--on:#06202a;--l:#21495a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px 40px}h1{font-size:1.8rem;margin:0 0 4px}h2{font-size:1.15rem;margin:28px 0 8px}
+.lane{height:8px;margin:12px 0 16px;background:repeating-linear-gradient(90deg,var(--r) 0 16px,var(--s) 16px 32px);border-radius:4px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{display:block;font-size:.85rem;color:var(--m)}
+input,select,button{width:100%;font:inherit;padding:10px;border:1px solid var(--l);border-radius:8px;background:var(--s);color:var(--t)}
+button{background:var(--a);color:var(--on);border:0;font-weight:600;cursor:pointer;margin-top:8px}:focus-visible{outline:3px solid var(--r)}
+#res{margin:16px 0;font-size:2rem;font-weight:700;color:var(--a)}#res small{display:block;font-size:.95rem;font-weight:400;color:var(--m)}
+table{width:100%;border-collapse:collapse;background:var(--s);font-variant-numeric:tabular-nums}td{padding:8px 10px;border-bottom:1px solid var(--l)}td+td{text-align:right}tr.hit{background:var(--a);color:var(--on)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--s);border-top:1px solid var(--l)}nav button{margin:0;background:none;color:var(--m)}nav button[aria-current]{background:var(--a);color:var(--on)}main{padding-bottom:96px!important}p{color:var(--m);font-size:.85rem}
+</style></head><body><main>
+<h1>Разряды по плаванию</h1><div class="lane"></div>
+<section id="v1">
+<div class="g">
+<label>Бассейн<select id="pool"><option value="25">25 м</option><option value="50">50 м</option></select></label>
+<label>Пол<select id="sex"><option value="m">Мужчины</option><option value="f">Женщины</option></select></label>
+</div>
+<label>Дистанция<select id="dist"></select></label>
+<label>Ваше время (например 24,80 или 1:02,50)<input id="time" inputmode="decimal"></label>
+<div id="res" aria-live="polite"></div>
+<h2>Нормативы</h2><table id="tab"></table>
+<p>ЕВСК 2026–2029 (приказ Минспорта № 201), таблицы взяты с сайта silverswim.ru: для официальных целей сверьте с russwimming.ru. Разряд присваивают только за результат на официальных соревнованиях.</p>
+</section>
+<section id="v2" hidden><h2>Перевод времени между бассейнами</h2>
+<label>Время показано в<select id="cf"><option value="50">50 м (длинная вода)</option><option value="25">25 м (короткая вода)</option><option value="y">25 ярдов</option></select></label>
+<label>Дистанция<select id="cd"></select></label><label>Время<input id="ct" inputmode="decimal"></label>
+<table id="ctab"></table><p>Расчёт приблизительный: 25 м = 50 м ÷ 1,02; ярды = 25 м ÷ 1,11. Для вольного стиля 400, 800 и 1500 м сравниваются с 500, 1000 и 1650 ярдами. Такие пересчёты не дают права на разряд.</p></section>
+<section id="v3" hidden><h2>Новости плавания</h2><p>Подборка на 25 декабря 2026 года, сама не обновляется.</p>
+<h2>ЧМ на короткой воде, Пекин, 1–6 декабря</h2>
+<table><tr><td>Кейт Дугласс (США): 100 м вольным, мировой рекорд 49,47</td></tr><tr><td>Егор Корнев: золото на 100 м вольным, рекорд Европы 44,66, и серебро на 50 м</td></tr><tr><td>США: эстафета 4×100 м вольным, мировой рекорд 3:01,33</td></tr><tr><td>Мужская комбинированная эстафета 4×100 м: США 3:14,79 (мировой рекорд), Россия 3:16,94 (рекорд Европы)</td></tr></table>
+<p>Источники: sport-express.net, sports.ru</p></section>
+<nav><button data-v="v1" aria-current="page">Разряды</button><button data-v="v2">Калькулятор</button><button data-v="v3">Новости</button></nav>
+</main><script>
+const R=['МСМК','МС','КМС','I','II','III','I юн.','II юн.','III юн.'];
+const N=['Вольный стиль 50 м','Вольный стиль 100 м','Вольный стиль 200 м','Вольный стиль 400 м','Вольный стиль 800 м','Вольный стиль 1500 м','На спине 50 м','На спине 100 м','На спине 200 м','Брасс 50 м','Брасс 100 м','Брасс 200 м','Баттерфляй 50 м','Баттерфляй 100 м','Баттерфляй 200 м','Комплекс 100 м','Комплекс 200 м','Комплекс 400 м'];
+const D={
+'25m':`21.18 22.45 23.2 24.45 26.85 29.05 35.05 45.05 55.05
+46.72 50 53.3 56.7 1:03.1 1:10.6 1:23.1 1:43.1 2:03.1
+1:43.02 1:50.95 1:57.45 2:05.7 2:20.2 2:38.7 3:04.2 3:45 4:24.2
+3:40.94 3:56 4:08.5 4:25 5:00 5:41 6:37 7:33 8:29
+7:42.7 8:17 8:50 9:24 11:02 12:24 14:26 16:26 18:26
+14:44.74 15:28.5 17:06.5 18:05 20:27.5 23:27.5 27:30 31:30 35:30
+23.29 25.89 27.35 29.35 32.05 35.55 41.55 51.55 1:01.55
+50.54 57 1:00.4 1:04.4 1:12.6 1:21.1 1:33.6 1:56.1 2:16.1
+1:52.45 2:04.75 2:11.45 2:19.2 2:36.2 2:56.2 3:24.2 4:10.2 4:50.2
+26.28 28.25 30 31.65 35.05 38.55 45.05 55.05 1:05.05
+57.34 1:03 1:06.9 1:11.4 1:20.1 1:28.1 1:44.1 2:03.1 2:23.1
+2:05.56 2:18.45 2:26.45 2:36.45 2:55.7 3:18.7 3:51.6 4:24.6 5:04.6
+22.52 23.95 24.95 26.95 30.05 33.05 38.05 48.05 58.05
+50.15 54 58 1:01.5 1:10.1 1:20.1 1:30.1 1:49.1 2:01.1
+1:52.45 2:02.95 2:09.95 2:17.95 2:36.7 2:57.2 3:21.2 3:56.2 4:36.2
+52.57 56.5 1:01.5 1:05.5 1:13.6 1:23.6 1:34.6 1:53.6 2:13.6
+1:54.17 2:05.95 2:14.45 2:21.95 2:38.95 3:04.2 3:29.2 4:04.2 4:44.2
+4:06.68 4:28 4:43 5:02 5:43 6:31 7:26 8:22 9:18`,
+'25f':`24.13 25.75 26.55 27.85 30.55 32.55 39.55 49.55 59.05
+52.68 56 1:00 1:03.84 1:11.4 1:19.1 1:33.1 1:53.1 2:12.1
+1:55.02 2:03.45 2:11.75 2:20.45 2:36.2 2:54.2 3:25.2 4:05.2 4:43.2
+4:03.32 4:20 4:30 4:52 5:34 6:18 7:29 8:40 9:51
+8:23.99 9:00 9:30 10:11 11:42 13:15 16:00 18:30 21:00
+16:12.06 17:12.5 18:21.5 20:04.5 22:34.5 25:57.5 30:05 34:10 38:20
+26.57 28.65 29.85 31.55 36.55 40.55 47.05 57.05 1:07.05
+57.36 1:03.6 1:08.5 1:13 1:21.1 1:31.1 1:45.1 2:08.1 2:28.1
+2:05.15 2:17.95 2:25.95 2:34.95 2:54.2 3:16.2 3:50.2 4:35.2 5:15.2
+30.04 32.45 34.25 35.95 40.05 44.05 51.55 1:01.55 1:11.55
+1:05.05 1:12 1:16 1:21 1:29.6 1:41.6 2:06.1 2:16.1 2:37.1
+2:21.34 2:34.45 2:43.45 2:53.95 3:14.2 3:39.6 4:16.6 4:51.6 5:33.2
+25.62 27.3 28.45 30.95 33.55 36.55 43.55 53.55 1:03.55
+57.16 1:01.5 1:05 1:09.5 1:19.1 1:30.1 1:42.1 2:01.1 2:21.1
+2:07.15 2:16.95 2:24.45 2:34.45 2:55.2 3:18.2 3:45.2 4:21.2 5:01.2
+59.56 1:04.5 1:09.5 1:14.5 1:23.6 1:34.6 1:46.6 2:05.6 2:45.6
+2:08.11 2:20.95 2:29.45 2:38.95 2:59.2 3:25.2 3:54.2 4:30.2 5:10.2
+4:35.03 4:58 5:15.5 5:37 6:21 7:14 8:15 9:26 10:37`,
+'50m':`21.91 23.2 23.95 25.2 27.6 29.8 35.8 45.8 55.8
+48.25 51.5 54.9 58.3 1:04.6 1:12.1 1:24.6 1:44.6 2:04.6
+1:46.5 1:53.95 2:00.65 2:08.95 2:23.2 2:41.7 3:07.2 3:47.2 4:27.2
+3:47.71 4:02 4:14.5 4:31 5:06 5:47 6:43 7:39 8:35
+7:52.6 8:25 8:58 9:37 11:14 12:36 14:38 16:38 18:38
+15:06.19 15:51 17:29 18:29 20:50 23:50 27:52 31:52.5 35:52.5
+24.85 26.65 28.15 29.95 32.8 36.3 42.3 52.3 1:02.3
+53.72 58.5 1:02 1:06 1:14.1 1:22.6 1:35.1 1:57.6 2:17.6
+1:57.3 2:07.75 2:15.45 2:22.45 2:38.2 2:59.2 3:27.2 4:13.2 4:53.2
+27.22 29 30.5 32.4 35.8 39.3 45.8 55.8 1:05.8
+59.91 1:04.5 1:08.5 1:13 1:21.6 1:29.6 1:45.6 2:04.6 2:24.6
+2:09.97 2:21.45 2:29.45 2:39.45 2:58.7 3:21.7 3:54.2 4:27.2 5:07.2
+23.27 24.7 25.7 27.7 30.8 33.8 38.8 48.8 58.8
+51.62 55.5 59.5 1:03 1:11.6 1:21.6 1:31.6 1:50.6 2:10.6
+1:56.23 2:05.95 2:13.95 2:20.95 2:39.7 3:00.2 3:24.2 3:59.2 4:39.2
+1:58.59 2:09.75 2:17.25 2:25.75 2:44 3:08 3:33 4:08 4:48
+4:13.76 4:34 4:48 5:07 5:48 6:37 7:32 8:28 9:24`,
+'50f':`24.82 26.5 27.3 28.6 31.3 33.3 40.3 50.3 59.8
+53.99 57.5 1:01.5 1:05.34 1:12.9 1:20.6 1:34.6 1:54.6 2:13.6
+1:56.9 2:06.45 2:14.76 2:23.45 2:38.2 2:57.2 3:28.2 4:08.2 4:46.2
+4:08.04 4:26 4:41 4:59 5:40 6:24 7:35 8:46 9:57
+8:31.12 9:08 9:42 10:23 11:54 13:27 16:12 18:42 21:12
+16:20.88 17:35 18:44 20:27 22:57 26:20 30:27.5 34:32.5 38:42.5
+28.05 29 30.7 32.3 37.3 41.3 47.8 57.8 1:07.8
+59.8 1:06 1:10 1:14.5 1:22.6 1:32.6 1:46.6 2:09.6 2:29.6
+2:09.77 2:20.95 2:28.95 2:37.95 2:57.2 3:19.2 3:53.2 4:38.2 5:18
+30.77 33.2 35 36.7 40.8 44.8 52.3 1:02.3 1:12.3
+1:06.88 1:13.5 1:17.5 1:22.5 1:31.1 1:43.1 2:07.6 2:17.6 2:38.6
+2:25.24 2:37.45 2:46.4 2:56.95 3:17.2 3:42.2 4:19.2 4:54.2 5:36.2
+26.03 28.05 29.2 31.7 34.3 37.3 44.3 54.3 1:04.3
+58.06 1:03 1:06.5 1:11 1:20.6 1:31.6 1:43.6 2:02.6 2:22.6
+2:08.9 2:19.95 2:27.45 2:37.45 2:58.2 3:21.2 3:48.2 4:24.2 5:04.2
+2:12.12 2:24.75 2:33.25 2:42.75 3:03 3:29 3:58 4:34 5:14
+4:40.8 5:03 5:20.5 5:42 6:27 7:20 8:21 9:32 10:43`};
+const $=i=>document.getElementById(i);
+const sec=s=>{s=s.trim().replace(',','.');if(!/^(\d+:[0-5]\d|\d+)(\.\d{1,2})?$/.test(s))return 0;return s.split(':').reduce((a,b)=>a*60+ +b,0)};
+const fmt=x=>{let m=Math.floor(x/60),s=(x-m*60).toFixed(2).replace('.',',');return m?m+':'+s.padStart(5,'0'):s};
+const key=()=>$('pool').value+$('sex').value;
+function norms(){const names=N.filter((n,i)=>!($('pool').value=='50'&&n=='Комплекс 100 м')),o={};
+D[key()].split('\n').forEach((l,i)=>o[names[i]]=l.split(' ').map(sec));
+return o}
+function row(t,a,b,cls){const tr=t.insertRow();tr.insertCell().textContent=a;tr.insertCell().textContent=b;if(cls)tr.className=cls;return tr}
+function draw(){const o=norms(),cur=$('dist').value;$('dist').replaceChildren(...Object.keys(o).map(n=>new Option(n)));if(o[cur])$('dist').value=cur;
+const v=o[$('dist').value],t=sec($('time').value),i=t?v.findIndex(x=>x&&t<=x+1e-9):-1;
+let h='',s='';if($('time').value){if(!t)s='Впишите время так: 24,80 или 1:02,50';else{h=i<0?'Пока без разряда':R[i];let j=(i<0?v.length:i)-1;while(j>=0&&!v[j])j--;s=j>=0?`До «${R[j]}» нужно сбросить ${fmt(t-v[j])} с`:i>=0?'Это высший норматив':''}}
+$('res').textContent=h;const sm=document.createElement('small');sm.textContent=s;$('res').append(sm);
+$('tab').replaceChildren();v.forEach((x,k)=>x&&row($('tab'),R[k],fmt(x),k==i?'hit':''))}
+['pool','sex','dist'].forEach(i=>$(i).onchange=draw);$('time').oninput=draw;
+N.forEach(n=>$('cd').add(new Option(n)));
+function conv(){const t=sec($('ct').value),c=$('cf').value,d=$('cd').value,f={'Вольный стиль 400 м':.875,'Вольный стиль 800 м':.875,'Вольный стиль 1500 м':1.006}[d]||1.11,im=d=='Комплекс 100 м';$('ctab').replaceChildren();if(!t)return;if(im&&c=='50'){row($('ctab'),'В 50-метровом бассейне этой дистанции нет','');return}const s=c=='50'?t/1.02:c=='y'?t*f:t;row($('ctab'),'Бассейн 50 м',im?'нет дистанции':fmt(s*1.02));row($('ctab'),'Бассейн 25 м',fmt(s));row($('ctab'),f==1.11?'25 ярдов':'25 ярдов ('+{400:500,800:1000,1500:1650}[d.match(/\d+/)[0]]+')',fmt(s/f))}
+['cf','cd','ct'].forEach(i=>$(i).oninput=conv);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>{x.removeAttribute('aria-current');$(x.dataset.v).hidden=x!=b});b.setAttribute('aria-current','page');scrollTo(0,0)});
+draw();
+</script></body></html>
