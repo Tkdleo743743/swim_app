@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Swim Performance</title>
+<style>
+:root{color-scheme:dark;--bg:#06101c;--panel:rgba(13,27,43,.92);--panel2:rgba(17,36,58,.95);--text:#eaf4ff;--muted:#8fa8c0;--line:#1e334d;--accent:#4fd1e0;--accent2:#7b8fff;--good:#4adeb0;--danger:#ff7b88;--shadow:0 14px 36px rgba(0,0,0,.35);--radius:16px;--fs:15px;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+body.large{--fs:17px}
+body.light{--bg:#e8f0f7;--panel:rgba(255,255,255,.92);--panel2:#f0f6fc;--text:#0d1b2a;--muted:#4a6075;--line:#c5d4e3;--accent:#0a8fa0;--accent2:#4a5fd0;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:var(--fs)/1.5 system-ui,sans-serif;min-height:100dvh;overflow-x:hidden}
+.bg-hall{position:fixed;inset:0;z-index:0;pointer-events:none;background-color:var(--bg);background-size:cover;background-position:center 18%;background-repeat:no-repeat;transition:background-image .4s ease}
+.bg-hall::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,28,.75),rgba(6,16,28,.97))}
+body.light .bg-hall::before{background:linear-gradient(180deg,rgba(232,240,247,.7),rgba(232,240,247,.96))}
+.bg-phelps{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Michael_Phelps_and_Caeleb_Dressel_Rio_2016.jpg/960px-Michael_Phelps_and_Caeleb_Dressel_Rio_2016.jpg')}
+.bg-dressel{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Caeleb_Dressel_before_winning_100_fly_%2842769914221%29.jpg/1280px-Caeleb_Dressel_before_winning_100_fly_%2842769914221%29.jpg')}
+.bg-ledecky{background-image:url('https://upload.wikimedia.org/wikipedia/commons/d/d3/Katie_Ledecky_2014.jpg')}
+.bg-pool{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Esportes_Aqu%C3%A1ticos_Rio_2016.jpg/1280px-Esportes_Aqu%C3%A1ticos_Rio_2016.jpg')}
+.bg-kitajima{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Kosuke_Kitajima_2008.jpg/640px-Kosuke_Kitajima_2008.jpg')}
+.bg-thorpe{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Ian_Thorpe_2004.jpg/640px-Ian_Thorpe_2004.jpg')}
+.bg-franklin{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Missy_Franklin_2012.jpg/640px-Missy_Franklin_2012.jpg')}
+.bg-cielo{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Cesar_Cielo_2012.jpg/640px-Cesar_Cielo_2012.jpg')}
+.bg-popov{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Alexander_Popov_2004.jpg/640px-Alexander_Popov_2004.jpg')}
+.bg-soni{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Rebecca_Soni_2012.jpg/640px-Rebecca_Soni_2012.jpg')}
+.bg-lochte{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Ryan_Lochte_2012.jpg/640px-Ryan_Lochte_2012.jpg')}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:14px 12px 36px}
+.modebar{display:flex;gap:5px;margin-bottom:12px;padding:4px;background:rgba(8,20,34,.88);border:1px solid var(--line);border-radius:13px}
+body.light .modebar{background:rgba(255,255,255,.9)}
+.modebar button{flex:1;min-height:40px;padding:7px 4px;font-size:.8rem;font-weight:750;background:transparent;color:var(--muted);border:0;border-radius:10px;cursor:pointer}
+.modebar button.active{background:linear-gradient(135deg,#2eb8cc,#4f6fe0);color:#04121c}
+header.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:4px 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.eyebrow{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800}
+h1{font-size:clamp(1.5rem,4.2vw,2.2rem);line-height:1.05;letter-spacing:-.04em}
+h2{font-size:1.05rem;margin:0 0 8px}h3{font-size:.92rem;margin:0 0 6px}
+.hero p,.muted,p{color:var(--muted);font-size:.84rem}
+.brandmark{display:grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid rgba(79,209,224,.35);border-radius:12px;background:linear-gradient(145deg,rgba(79,209,224,.18),rgba(123,143,255,.12));color:var(--accent);font-size:1.15rem}
+.lane{height:3px;margin:0 0 14px;background:repeating-linear-gradient(90deg,var(--accent) 0 16px,transparent 16px 24px);border-radius:6px;opacity:.55}
+section[hidden],.mode-panel[hidden]{display:none!important}
+.panel,.stat,.toolcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:13px;box-shadow:var(--shadow)}
+.panel+.panel{margin-top:10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+label{display:block;font-size:.74rem;color:var(--muted);font-weight:650;margin:0 0 7px}
+input,select,button,textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#091827;color:var(--text);margin-top:3px;min-height:40px}
+body.light input,body.light select,body.light textarea{background:#fff}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,209,224,.5);border-color:var(--accent)}
+button{background:linear-gradient(135deg,#2eb8cc,#4f6fe0);color:#04121c;border:0;font-weight:800;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+button.danger{background:rgba(255,123,136,.12);color:#ff9aa4;border:1px solid rgba(255,123,136,.28)}
+#res{margin:8px 0 10px;padding:12px;border-radius:12px;background:linear-gradient(120deg,rgba(79,209,224,.12),rgba(123,143,255,.1));border:1px solid rgba(79,209,224,.22);font-size:1.45rem;font-weight:850;color:var(--accent);min-height:64px}
+#res small{display:block;font-size:.78rem;font-weight:500;color:var(--muted);margin-top:2px}
+.goalbar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}
+.goalbar>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px;transition:width .3s}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:.82rem}
+th{color:var(--muted);font-size:.66rem;text-transform:uppercase}
+td+td,th+th{text-align:right}
+tr.hit{background:rgba(79,209,224,.14);color:var(--accent);font-weight:800}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:rgba(5,15,27,.35)}
+body.light .tablewrap{background:rgba(255,255,255,.5)}
+.note{padding:8px 10px;border-left:3px solid var(--accent2);background:rgba(123,143,255,.07);border-radius:0 8px 8px 0;font-size:.78rem;margin-top:8px}
+.subnav{display:flex;gap:4px;overflow-x:auto;margin-bottom:10px}
+.subnav button{width:auto;min-width:max-content;min-height:34px;padding:6px 11px;font-size:.76rem;font-weight:650;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:9px}
+.subnav button.active{background:linear-gradient(135deg,#2eb8cc,#4f6fe0);color:#04121c;border:0}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+.stat .k{font-size:.66rem;color:var(--muted)}.stat .v{font-size:1.2rem;font-weight:850}
+.chartbox{min-height:160px;padding:8px;background:#091827;border:1px solid var(--line);border-radius:10px}
+.chartbox svg{width:100%;height:auto;display:block}
+.chart-empty{display:grid;place-items:center;min-height:120px;color:var(--muted);text-align:center;font-size:.82rem}
+.recordrow,.workrow,.newsitem{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line)}
+.recordrow strong,.workrow strong{display:block;font-size:.9rem}
+.recordrow small,.workrow small{color:var(--muted);font-size:.74rem}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.actions button{width:auto;min-width:90px}
+.toolgrid{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:520px){.toolgrid{grid-template-columns:1fr 1fr}}
+.resultline{font-size:1.15rem;font-weight:850;color:var(--accent);padding:7px 0}
+.volume-card{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.parse-preview{background:#091827;border:1px solid var(--line);border-radius:10px;padding:9px;margin-top:7px;font-size:.82rem;white-space:pre-wrap;max-height:130px;overflow:auto}
+.tabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{width:auto;padding:6px 11px;min-height:32px;font-size:.76rem;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-weight:650;border-radius:8px}
+.tabs button.active{background:linear-gradient(135deg,#2eb8cc,#4f6fe0);color:#04121c;border:0}
+.tpl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tpl button{width:auto;min-height:32px;padding:6px 10px;font-size:.74rem}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.hall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
+.hall-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.hall-card .hall-img{width:100%;height:140px;display:grid;place-items:center;background:linear-gradient(135deg,#123,#1a2f4a);color:var(--accent);font-size:2rem;font-weight:800}
+.hall-card .hall-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hall-body{padding:10px}
+.hall-body .name{font-weight:850;font-size:.95rem}
+.hall-body .country{font-size:.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.hall-body .bio{font-size:.74rem;color:var(--muted);margin:5px 0}
+.hall-body .medals{font-size:.74rem;color:var(--good);font-weight:700}
+.hall-body .rec{font-size:.72rem;color:var(--muted);margin-top:3px}
+@media(max-width:480px){main{padding:10px 10px 24px}.g,.g3{grid-template-columns:1fr 1fr}.statgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="bg-hall bg-phelps" id="bgHall"></div>
+<main>
+  <div class="modebar" id="modebar">
+    <button type="button" class="active" data-mode="times">Времена</button>
+    <button type="button" data-mode="me">Я</button>
+    <button type="button" data-mode="news">Новости</button>
+    <button type="button" data-mode="set">Ещё</button>
+  </div>
+
+  <div class="mode-panel" id="mode-times">
+    <header class="hero">
+      <div><div class="eyebrow">Времена · нормативы · рекорды</div><h1>Плавание<span style="color:var(--accent)">.</span></h1><p>Разряды, NCAA, перевод, рекорды, цели, зал славы</p></div>
+      <div class="brandmark">〰</div>
+    </header>
+    <div class="lane"></div>
+    <div class="subnav" id="timesSub">
+      <button type="button" class="active" data-sec="v1">Разряды</button>
+      <button type="button" data-sec="v7">NCAA</button>
+      <button type="button" data-sec="v2">Перевод</button>
+      <button type="button" data-sec="v4">Рекорды</button>
+      <button type="button" data-sec="v6">Инструм.</button>
+      <button type="button" data-sec="v10">Зал славы</button>
+    </div>
+
+    <section id="v1">
+      <div class="g">
+        <label>Бассейн<select id="pool"><option value="25">25 м</option><option value="50">50 м</option></select></label>
+        <label>Пол<select id="sex"><option value="m">Мужчины</option><option value="f">Женщины</option></select></label>
+      </div>
+      <label>Дистанция<select id="dist"></select></label>
+      <label>Ваше время<input id="time" inputmode="decimal" placeholder="1:02,50"></label>
+      <div id="res"></div>
+      <div id="selfCmp" class="muted" style="font-size:.8rem;margin-bottom:8px"></div>
+      <div class="actions">
+        <button type="button" id="saveCurrent">В прогресс</button>
+        <button type="button" class="secondary" id="setGoalBtn">Цель</button>
+      </div>
+      <div class="panel" id="goalPanel" style="margin-top:10px" hidden>
+        <h3>Цель</h3><p id="goalText" class="muted"></p>
+        <div class="goalbar"><div id="goalFill" style="width:0%"></div></div>
+      </div>
+      <h2 style="margin-top:12px">Нормативы ЕВСК 2026–2029</h2>
+      <div class="tablewrap"><table id="tab"></table></div>
+      <p class="note">Приказ Минспорта № 201. Разряд — только на официальных стартах.</p>
+    </section>
+
+    <section id="v7" hidden>
+      <h2>NCAA &amp; NAIA</h2>
+      <p class="muted" style="margin-bottom:8px">Времена в <b>ярдах (SCY)</b>.</p>
+      <div class="g">
+        <label>Дивизион<select id="ncaaDiv"><option value="d1">NCAA D1</option><option value="d2">NCAA D2</option><option value="d3">NCAA D3</option><option value="naia">NAIA</option></select></label>
+        <label>Пол<select id="ncaaSex"><option value="m">Мужчины</option><option value="f">Женщины</option></select></label>
+      </div>
+      <div class="tablewrap" style="margin-top:8px"><table id="ncaaTab"></table></div>
+      <p class="note">Данные: Swim Cutz, NCAA 2027, NAIA 2027. Сверяйте с ncaa.org.</p>
+    </section>
+
+    <section id="v2" hidden>
+      <h2>Перевод бассейнов</h2>
+      <label>Время в<select id="cf"><option value="50">50 м</option><option value="25">25 м</option><option value="y">25 ярдов</option></select></label>
+      <label>Дистанция<select id="cd"></select></label>
+      <label>Время<input id="ct" inputmode="decimal" placeholder="1:02,50"></label>
+      <div class="tablewrap"><table id="ctab"></table></div>
+      <p class="note">≈ 25 м = 50 м ÷ 1,02; ярды = 25 м ÷ 1,11.</p>
+    </section>
+
+    <section id="v4" hidden>
+      <h2>Рекорды</h2>
+      <div class="tabs" id="recTabs">
+        <button type="button" class="active" data-rec="wr">Мир</button>
+        <button type="button" data-rec="er">Европа</button>
+        <button type="button" data-rec="og">Олимпиада</button>
+      </div>
+      <div class="g3">
+        <label>Бассейн<select id="wrPool"><option value="50">50 м</option><option value="25">25 м</option></select></label>
+        <label>Пол<select id="wrSex"><option value="m">Мужчины</option><option value="f">Женщины</option></select></label>
+        <label>Дистанция<select id="wrDist"><option value="">Все</option></select></label>
+      </div>
+      <div class="tablewrap" style="margin-top:8px"><table id="wrTab"></table></div>
+      <p class="note" id="recNote"></p>
+    </section>
+
+    <section id="v6" hidden>
+      <h2>Инструменты</h2>
+      <div class="toolgrid">
+        <div class="toolcard"><h3>Темп / 100 м</h3>
+          <label>Дистанция, м<input id="paceDist" type="number" value="200"></label>
+          <label>Время<input id="paceTime" placeholder="2:10,50"></label>
+          <button type="button" id="calcPace">Рассчитать</button><div class="resultline" id="paceResult">—</div>
+        </div>
+        <div class="toolcard"><h3>Сумма эстафеты</h3>
+          <label>Этап 1<input class="leg"></label><label>Этап 2<input class="leg"></label>
+          <label>Этап 3<input class="leg"></label><label>Этап 4<input class="leg"></label>
+          <button type="button" id="calcRelay">Сложить</button><div class="resultline" id="relayResult">—</div>
+        </div>
+        <div class="toolcard"><h3>Баллы FINA (прибл.)</h3>
+          <label>Время<input id="finaTime" placeholder="52,30"></label>
+          <label>База WR (сек)<input id="finaBase" type="number" step="0.01" placeholder="46.40"></label>
+          <button type="button" id="calcFina">Посчитать</button><div class="resultline" id="finaResult">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="v10" hidden>
+      <h2>Зал славы плавания</h2>
+      <p class="muted">Легенды: биография, медали, ключевые рекорды. Картинки подставьте свои — в массиве <b>HALL</b> поле <code>img</code>.</p>
+      <div class="hall-grid" id="hallGrid"></div>
+    </section>
+  </div>
+
+  <div class="mode-panel" id="mode-me" hidden>
+    <header class="hero">
+      <div><div class="eyebrow">Личный кабинет</div><h1>Я<span style="color:var(--accent)">.</span></h1><p>Прогресс и портфолио</p></div>
+      <div class="brandmark">◎</div>
+    </header>
+    <div class="lane"></div>
+    <div class="subnav" id="meSub">
+      <button type="button" class="active" data-sec="v5">Прогресс</button>
+      <button type="button" data-sec="v8">Портфолио</button>
+    </div>
+
+    <section id="v5">
+      <div class="panel">
+        <h2>Результаты</h2>
+        <div class="statgrid">
+          <div class="stat"><div class="k">Заплывов</div><div class="v" id="totalCount">0</div></div>
+          <div class="stat"><div class="k">ЛР</div><div class="v" id="bestCount">0</div></div>
+          <div class="stat"><div class="k">Последний</div><div class="v" id="lastTime">—</div></div>
+        </div>
+        <label>Дистанция для графика<select id="chartDist"></select></label>
+        <div class="chartbox" id="progressChart"><div class="chart-empty">Минимум 2 результата</div></div>
+        <p class="muted" style="margin-top:6px;font-size:.74rem">Чем быстрее время — тем выше точка. Наведи на точку, чтобы увидеть дату и время.</p>
+        <div class="actions"><button type="button" class="secondary" id="exportCSV">CSV</button><button type="button" class="danger" id="clearRecords">Очистить</button></div>
+      </div>
+      <div class="panel">
+        <h2>Добавить заплыв</h2>
+        <div class="g">
+          <label>Дата<input type="date" id="recordDate"></label>
+          <label>Время<input id="recordTime" placeholder="1:02,50"></label>
+          <label>Бассейн<select id="recordPool"><option value="25">25 м</option><option value="50">50 м</option></select></label>
+          <label>Пол<select id="recordSex"><option value="m">М</option><option value="f">Ж</option></select></label>
+        </div>
+        <label>Дистанция<select id="recordDist"></select></label>
+        <label>Заметка<input id="recordNote"></label>
+        <button type="button" id="addRecord">Сохранить</button>
+        <p id="recordStatus" style="margin-top:5px;font-size:.8rem"></p>
+      </div>
+      <div class="panel"><h2>История</h2><div id="recordList"><p class="muted">Пусто</p></div></div>
+    </section>
+
+    <section id="v8" hidden>
+      <div class="panel">
+        <h2>Тренировки</h2>
+        <div class="volume-card">
+          <div class="stat"><div class="k">Всего</div><div class="v" id="volTotal">0 м</div></div>
+          <div class="stat"><div class="k">За 7 дней</div><div class="v" id="volWeek">0 м</div></div>
+        </div>
+        <div class="chartbox" id="weekChart" style="min-height:120px"><div class="chart-empty">Нет данных</div></div>
+      </div>
+      <div class="panel">
+        <h3>Шаблоны</h3>
+        <div class="tpl">
+          <button type="button" class="secondary tplBtn" data-tpl="Разминка 400 в/с&#10;8×100 в/с @ 1:30&#10;4×50 батт&#10;4×50 брасс&#10;Заминка 200">Основная 2k</button>
+          <button type="button" class="secondary tplBtn" data-tpl="Разминка 600&#10;12×50 техника&#10;6×100&#10;Заминка 200">Техника</button>
+          <button type="button" class="secondary tplBtn" data-tpl="Разминка 400&#10;8×25 спринт&#10;4×50 батт&#10;Заминка 200">Скорость</button>
+          <button type="button" class="secondary tplBtn" data-tpl="Разминка 800&#10;5×400 в/с&#10;Заминка 400">Аэроб</button>
+        </div>
+        <label>Текст<textarea id="workText" placeholder="Вставь задание…"></textarea></label>
+        <div class="actions"><button type="button" id="parseWork">Разобрать</button><button type="button" class="secondary" id="clearParse">Очистить</button></div>
+        <div id="parseResult" class="parse-preview" hidden></div>
+        <div class="actions" id="saveParsedWrap" hidden><button type="button" id="saveParsed">Сохранить</button></div>
+      </div>
+      <div class="panel">
+        <h3>Вручную</h3>
+        <div class="g">
+          <label>Дата<input type="date" id="workDate"></label>
+          <label>Метры<input type="number" id="workMeters" min="50" step="50"></label>
+        </div>
+        <label>Минуты<input type="number" id="workMinutes" min="10" step="5"></label>
+        <label>Заметка<input id="workNote"></label>
+        <button type="button" id="addWork">Сохранить</button>
+      </div>
+      <div class="panel">
+        <h3>История</h3>
+        <div id="workList"><p class="muted">Пусто</p></div>
+        <div class="actions" style="margin-top:8px"><button type="button" class="secondary" id="exportWorkCSV">CSV</button><button type="button" class="danger" id="clearWorks">Удалить все</button></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="mode-panel" id="mode-news" hidden>
+    <header class="hero">
+      <div><div class="eyebrow">Актуально</div><h1>Новости<span style="color:var(--accent)">.</span></h1><p>Автозагрузка + статика</p></div>
+      <div class="brandmark">◎</div>
+    </header>
+    <div class="lane"></div>
+    <div class="panel">
+      <div class="actions" style="margin-top:0"><button type="button" id="refreshNews">Обновить</button><span id="newsStatus" class="muted" style="font-size:.78rem;align-self:center"></span></div>
+      <div id="newsLive" style="margin-top:10px"></div>
+      <h3 style="margin-top:14px">Запасной блок</h3>
+      <div class="tablewrap"><table>
+        <tr><td>Кейт Дугласс</td><td>100 в/с МР 49,47</td></tr>
+        <tr><td>Егор Корнев</td><td>100 в/с золото, РЕ 44,66</td></tr>
+        <tr><td>США 4×100 в/с</td><td>МР 3:01,33</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="mode-panel" id="mode-set" hidden>
+    <header class="hero">
+      <div><div class="eyebrow">Настройки</div><h1>Ещё<span style="color:var(--accent)">.</span></h1><p>Тема, данные, фон</p></div>
+      <div class="brandmark">⚙</div>
+    </header>
+    <div class="lane"></div>
+    <div class="panel">
+      <div class="settings-row"><span>Светлая тема</span><button type="button" class="secondary" id="togTheme" style="width:auto;min-width:90px">Выкл</button></div>
+      <div class="settings-row"><span>Крупный шрифт</span><button type="button" class="secondary" id="togLarge" style="width:auto;min-width:90px">Выкл</button></div>
+      <div class="settings-row"><span>Случайный фон</span><button type="button" class="secondary" id="rndBg" style="width:auto;min-width:90px">Сменить</button></div>
+    </div>
+    <div class="panel">
+      <h3>Бэкап</h3>
+      <div class="actions"><button type="button" id="exportAll">Экспорт JSON</button><button type="button" class="secondary" id="importAllBtn">Импорт JSON</button></div>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</main>
+
+<script>
+const R=['МСМК','МС','КМС','I','II','III','I юн.','II юн.','III юн.'];
+const N=['Вольный стиль 50 м','Вольный стиль 100 м','Вольный стиль 200 м','Вольный стиль 400 м','Вольный стиль 800 м','Вольный стиль 1500 м','На спине 50 м','На спине 100 м','На спине 200 м','Брасс 50 м','Брасс 100 м','Брасс 200 м','Баттерфляй 50 м','Баттерфляй 100 м','Баттерфляй 200 м','Комплекс 100 м','Комплекс 200 м','Комплекс 400 м'];
+const D={
+'25m':`21.18 22.45 23.2 24.45 26.85 29.05 35.05 45.05 55.05
+46.72 50 53.3 56.7 1:03.1 1:10.6 1:23.1 1:43.1 2:03.1
+1:43.02 1:50.95 1:57.45 2:05.7 2:20.2 2:38.7 3:04.2 3:45 4:24.2
+3:40.94 3:56 4:08.5 4:25 5:00 5:41 6:37 7:33 8:29
+7:42.7 8:17 8:50 9:24 11:02 12:24 14:26 16:26 18:26
+14:44.74 15:28.5 17:06.5 18:05 20:27.5 23:27.5 27:30 31:30 35:30
+23.29 25.89 27.35 29.35 32.05 35.55 41.55 51.55 1:01.55
+50.54 57 1:00.4 1:04.4 1:12.6 1:21.1 1:33.6 1:56.1 2:16.1
+1:52.45 2:04.75 2:11.45 2:19.2 2:36.2 2:56.2 3:24.2 4:10.2 4:50.2
+26.28 28.25 30 31.65 35.05 38.55 45.05 55.05 1:05.05
+57.34 1:03 1:06.9 1:11.4 1:20.1 1:28.1 1:44.1 2:03.1 2:23.1
+2:05.56 2:18.45 2:26.45 2:36.45 2:55.7 3:18.7 3:51.6 4:24.6 5:04.6
+22.52 23.95 24.95 26.95 30.05 33.05 38.05 48.05 58.05
+50.15 54 58 1:01.5 1:10.1 1:20.1 1:30.1 1:49.1 2:01.1
+1:52.45 2:02.95 2:09.95 2:17.95 2:36.7 2:57.2 3:21.2 3:56.2 4:36.2
+52.57 56.5 1:01.5 1:05.5 1:13.6 1:23.6 1:34.6 1:53.6 2:13.6
+1:54.17 2:05.95 2:14.45 2:21.95 2:38.95 3:04.2 3:29.2 4:04.2 4:44.2
+4:06.68 4:28 4:43 5:02 5:43 6:31 7:26 8:22 9:18`,
+'25f':`24.13 25.75 26.55 27.85 30.55 32.55 39.55 49.55 59.05
+52.68 56 1:00 1:03.84 1:11.4 1:19.1 1:33.1 1:53.1 2:12.1
+1:55.02 2:03.45 2:11.75 2:20.45 2:36.2 2:54.2 3:25.2 4:05.2 4:43.2
+4:03.32 4:20 4:30 4:52 5:34 6:18 7:29 8:40 9:51
+8:23.99 9:00 9:30 10:11 11:42 13:15 16:00 18:30 21:00
+16:12.06 17:12.5 18:21.5 20:04.5 22:34.5 25:57.5 30:05 34:10 38:20
+26.57 28.65 29.85 31.55 36.55 40.55 47.05 57.05 1:07.05
+57.36 1:03.6 1:08.5 1:13 1:21.1 1:31.1 1:45.1 2:08.1 2:28.1
+2:05.15 2:17.95 2:25.95 2:34.95 2:54.2 3:16.2 3:50.2 4:35.2 5:15.2
+30.04 32.45 34.25 35.95 40.05 44.05 51.55 1:01.55 1:11.55
+1:05.05 1:12 1:16 1:21 1:29.6 1:41.6 2:06.1 2:16.1 2:37.1
+2:21.34 2:34.45 2:43.45 2:53.95 3:14.2 3:39.6 4:16.6 4:51.6 5:33.2
+25.62 27.3 28.45 30.95 33.55 36.55 43.55 53.55 1:03.55
+57.16 1:01.5 1:05 1:09.5 1:19.1 1:30.1 1:42.1 2:01.1 2:21.1
+2:07.15 2:16.95 2:24.45 2:34.45 2:55.2 3:18.2 3:45.2 4:21.2 5:01.2
+59.56 1:04.5 1:09.5 1:14.5 1:23.6 1:34.6 1:46.6 2:05.6 2:45.6
+2:08.11 2:20.95 2:29.45 2:38.95 2:59.2 3:25.2 3:54.2 4:30.2 5:10.2
+4:35.03 4:58 5:15.5 5:37 6:21 7:14 8:15 9:26 10:37`,
+'50m':`21.91 23.2 23.95 25.2 27.6 29.8 35.8 45.8 55.8
+48.25 51.5 54.9 58.3 1:04.6 1:12.1 1:24.6 1:44.6 2:04.6
+1:46.5 1:53.95 2:00.65 2:08.95 2:23.2 2:41.7 3:07.2 3:47.2 4:27.2
+3:47.71 4:02 4:14.5 4:31 5:06 5:47 6:43 7:39 8:35
+7:52.6 8:25 8:58 9:37 11:14 12:36 14:38 16:38 18:38
+15:06.19 15:51 17:29 18:29 20:50 23:50 27:52 31:52.5 35:52.5
+24.85 26.65 28.15 29.95 32.8 36.3 42.3 52.3 1:02.3
+53.72 58.5 1:02 1:06 1:14.1 1:22.6 1:35.1 1:57.6 2:17.6
+1:57.3 2:07.75 2:15.45 2:22.45 2:38.2 2:59.2 3:27.2 4:13.2 4:53.2
+27.22 29 30.5 32.4 35.8 39.3 45.8 55.8 1:05.8
+59.91 1:04.5 1:08.5 1:13 1:21.6 1:29.6 1:45.6 2:04.6 2:24.6
+2:09.97 2:21.45 2:29.45 2:39.45 2:58.7 3:21.7 3:54.2 4:27.2 5:07.2
+23.27 24.7 25.7 27.7 30.8 33.8 38.8 48.8 58.8
+51.62 55.5 59.5 1:03 1:11.6 1:21.6 1:31.6 1:50.6 2:10.6
+1:56.23 2:05.95 2:13.95 2:20.95 2:39.7 3:00.2 3:24.2 3:59.2 4:39.2
+1:58.59 2:09.75 2:17.25 2:25.75 2:44 3:08 3:33 4:08 4:48
+4:13.76 4:34 4:48 5:07 5:48 6:37 7:32 8:28 9:24`,
+'50f':`24.82 26.5 27.3 28.6 31.3 33.3 40.3 50.3 59.8
+53.99 57.5 1:01.5 1:05.34 1:12.9 1:20.6 1:34.6 1:54.6 2:13.6
+1:56.9 2:06.45 2:14.76 2:23.45 2:38.2 2:57.2 3:28.2 4:08.2 4:46.2
+4:08.04 4:26 4:41 4:59 5:40 6:24 7:35 8:46 9:57
+8:31.12 9:08 9:42 10:23 11:54 13:27 16:12 18:42 21:12
+16:20.88 17:35 18:44 20:27 22:57 26:20 30:27.5 34:32.5 38:42.5
+28.05 29 30.7 32.3 37.3 41.3 47.8 57.8 1:07.8
+59.8 1:06 1:10 1:14.5 1:22.6 1:32.6 1:46.6 2:09.6 2:29.6
+2:09.77 2:20.95 2:28.95 2:37.95 2:57.2 3:19.2 3:53.2 4:38.2 5:18
+30.77 33.2 35 36.7 40.8 44.8 52.3 1:02.3 1:12.3
+1:06.88 1:13.5 1:17.5 1:22.5 1:31.1 1:43.1 2:07.6 2:17.6 2:38.6
+2:25.24 2:37.45 2:46.4 2:56.95 3:17.2 3:42.2 4:19.2 4:54.2 5:36.2
+26.03 28.05 29.2 31.7 34.3 37.3 44.3 54.3 1:04.3
+58.06 1:03 1:06.5 1:11 1:20.6 1:31.6 1:43.6 2:02.6 2:22.6
+2:08.9 2:19.95 2:27.45 2:37.45 2:58.2 3:21.2 3:48.2 4:24.2 5:04.2
+2:12.12 2:24.75 2:33.25 2:42.75 3:03 3:29 3:58 4:34 5:14
+4:40.8 5:03 5:20.5 5:42 6:27 7:20 8:21 9:32 10:43`};
+
+const NCAA={
+d1:{m:[['50 Free','19.22','19.62','20.53'],['100 Free','42.33','43.05','44.94'],['200 Free','1:33.29','1:35.04','1:39.18'],['500 Free','4:16.64','4:20.72','4:33.00'],['1000 Free','—','9:19.99','9:43.99'],['1650 Free','15:03.96','15:19.50','16:59.99'],['50 Back','—','22.34','24.09'],['100 Back','45.84','46.89','50.60'],['200 Back','1:41.11','1:43.60','1:52.10'],['50 Breast','—','25.05','26.15'],['100 Breast','52.18','53.30','55.98'],['200 Breast','1:54.08','1:56.58','2:04.17'],['50 Fly','—','21.89','22.57'],['100 Fly','45.59','46.64','48.99'],['200 Fly','1:43.10','1:45.01','1:52.48'],['100 IM','—','51.15','54.03'],['200 IM','1:43.99','1:45.33','1:50.90'],['400 IM','3:44.39','3:49.15','4:09.69'],['200 Free Relay','1:16.02','1:21.48','—'],['400 Free Relay','2:48.73','2:59.76','—'],['800 Free Relay','6:13.33','6:39.78','—'],['200 Medley Relay','1:23.52','1:29.57','—'],['400 Medley Relay','3:04.30','3:18.01','—']],
+f:[['50 Free','22.26','22.52','23.22'],['100 Free','48.55','49.03','50.69'],['200 Free','1:45.39','1:46.61','1:50.35'],['500 Free','4:44.93','4:46.90','4:55.02'],['1000 Free','—','10:02.99','10:20.99'],['1650 Free','16:34.79','16:39.90','17:11.94'],['50 Back','—','25.21','26.23'],['100 Back','52.59','53.41','55.52'],['200 Back','1:55.16','1:56.63','2:00.90'],['50 Breast','—','28.72','29.64'],['100 Breast','1:00.41','1:01.03','1:03.27'],['200 Breast','2:11.08','2:12.95','2:18.57'],['50 Fly','—','24.77','25.52'],['100 Fly','52.60','53.22','55.20'],['200 Fly','1:57.38','1:58.77','2:04.89'],['100 IM','—','57.54','58.58'],['200 IM','1:58.66','1:59.21','2:04.38'],['400 IM','4:13.32','4:16.18','4:27.46'],['200 Free Relay','1:28.15','1:32.85','—'],['400 Free Relay','3:13.19','3:24.14','—'],['800 Free Relay','7:00.86','7:26.47','—'],['200 Medley Relay','1:35.93','1:41.29','—'],['400 Medley Relay','3:30.66','3:42.80','—']]},
+d2:{m:[['50 Free','19.39','20.36'],['100 Free','42.87','45.01'],['200 Free','1:34.19','1:38.90'],['500 Free','4:19.37','4:32.34'],['1000 Free','8:57.17','9:24.03'],['1650 Free','15:08.94','15:54.38'],['100 Back','46.29','48.60'],['200 Back','1:42.18','1:47.29'],['100 Breast','52.46','55.08'],['200 Breast','1:54.78','2:00.52'],['100 Fly','46.17','48.48'],['200 Fly','1:44.50','1:49.72'],['200 IM','1:44.31','1:49.53'],['400 IM','3:46.91','3:58.26'],['200 Free Relay','1:16.59','1:19.88'],['400 Free Relay','2:49.67','2:56.13'],['800 Free Relay','6:15.80','6:32.68'],['200 Medley Relay','1:23.62','1:27.34'],['400 Medley Relay','3:05.25','3:12.45']],
+f:[['50 Free','22.48','23.60'],['100 Free','49.44','51.91'],['200 Free','1:46.99','1:52.34'],['500 Free','4:49.28','5:03.74'],['1000 Free','9:52.78','10:22.42'],['1650 Free','16:31.17','17:20.73'],['100 Back','53.49','56.16'],['200 Back','1:57.00','2:02.85'],['100 Breast','1:01.03','1:04.08'],['200 Breast','2:12.90','2:19.54'],['100 Fly','53.37','56.04'],['200 Fly','1:58.81','2:04.75'],['200 IM','1:59.39','2:05.36'],['400 IM','4:16.33','4:29.14'],['200 Free Relay','1:28.54','1:33.14'],['400 Free Relay','3:14.63','3:24.22'],['800 Free Relay','7:04.46','7:26.89'],['200 Medley Relay','1:36.36','1:42.09'],['400 Medley Relay','3:32.05','3:44.78']]},
+d3:{m:[['50 Free','19.54','20.05','20.33'],['100 Free','42.94','44.33','44.81'],['200 Free','1:34.86','1:37.84','1:38.99'],['500 Free','4:22.02','4:28.72','4:31.03'],['1650 Free','15:13.27','15:40.80','15:50.88'],['100 Back','46.60','48.20','49.19'],['200 Back','1:43.27','1:47.17','1:48.48'],['100 Breast','52.09','54.36','54.98'],['200 Breast','1:55.12','1:59.20','2:00.83'],['100 Fly','46.03','48.02','48.48'],['200 Fly','1:43.18','1:48.05','1:49.36'],['200 IM','1:44.53','1:48.57','1:49.88'],['400 IM','3:49.48','3:54.83','3:58.49'],['200 Free Relay','—','1:20.49','1:21.10'],['400 Free Relay','—','2:58.82','3:00.23'],['800 Free Relay','—','6:35.85','6:38.55'],['200 Medley Relay','—','1:28.24','1:29.14'],['400 Medley Relay','—','3:15.77','3:17.11']],
+f:[['50 Free','22.35','23.45','23.50'],['100 Free','48.62','51.13','51.24'],['200 Free','1:45.61','1:51.81','1:51.92'],['500 Free','4:46.79','4:59.75','4:59.91'],['1650 Free','16:29.85','17:21.11','17:21.20'],['100 Back','53.70','56.34','56.48'],['200 Back','1:56.89','2:02.75','2:03.17'],['100 Breast','1:00.01','1:04.12','1:04.12'],['200 Breast','2:11.54','2:20.07','2:20.09'],['100 Fly','53.67','55.83','55.79'],['200 Fly','1:58.24','2:04.53','2:04.53'],['200 IM','1:59.54','2:05.44','2:05.61'],['400 IM','4:15.84','4:28.76','4:28.70'],['200 Free Relay','—','1:33.96','1:34.80'],['400 Free Relay','—','3:28.10','3:29.09'],['800 Free Relay','—','7:34.43','7:36.78'],['200 Medley Relay','—','1:43.30','1:44.12'],['400 Medley Relay','—','3:48.69','3:49.44']]},
+naia:{m:[['50 Free','19.91','21.55'],['100 Free','43.96','47.59'],['200 Free','1:37.04','1:45.05'],['500 Free','4:29.27','4:51.48'],['1650 Free','15:47.99','17:06.20'],['100 Back','48.23','52.21'],['200 Back','1:46.67','1:55.47'],['100 Breast','54.28','58.76'],['200 Breast','1:59.28','2:09.12'],['100 Fly','48.00','51.96'],['200 Fly','1:47.83','1:56.73'],['200 IM','1:48.32','1:57.26'],['400 IM','3:55.30','4:14.71'],['200 Free Relay','1:25.94','—'],['400 Free Relay','3:05.89','—'],['800 Free Relay','6:52.22','—'],['200 Medley Relay','1:33.23','—'],['400 Medley Relay','3:24.71','—']],
+f:[['50 Free','23.56','25.50'],['100 Free','51.10','55.32'],['200 Free','1:51.75','2:00.97'],['500 Free','5:02.09','5:27.01'],['1650 Free','17:24.02','18:50.15'],['100 Back','55.75','1:00.35'],['200 Back','2:01.93','2:11.99'],['100 Breast','1:02.26','1:07.40'],['200 Breast','2:16.00','2:27.22'],['100 Fly','55.61','1:00.20'],['200 Fly','2:05.30','2:15.64'],['200 IM','2:04.32','2:14.58'],['400 IM','4:27.32','4:48.37'],['200 Free Relay','1:37.95','—'],['400 Free Relay','3:33.44','—'],['800 Free Relay','7:52.52','—'],['200 Medley Relay','1:48.25','—'],['400 Medley Relay','3:56.91','—']]}};
+
+const WR={'50':{m:[['Вольный стиль 50 м','20,88','Макэвой','AUS','2026'],['Вольный стиль 100 м','46,40','Пань Чжаньлэ','CHN','2024'],['Вольный стиль 200 м','1:42,00','Бидерман','GER','2009'],['Вольный стиль 400 м','3:39,96','Мертенс','GER','2025'],['Вольный стиль 800 м','7:32,12','Чжан Линь','CHN','2009'],['Вольный стиль 1500 м','14:26,79','Либман','GER','2026'],['На спине 50 м','23,55','Колесников','RUS','2023'],['На спине 100 м','51,60','Чеккон','ITA','2022'],['На спине 200 м','1:51,92','Пирсол','USA','2009'],['Брасс 50 м','25,95','Пити','GBR','2017'],['Брасс 100 м','56,88','Пити','GBR','2019'],['Брасс 200 м','2:04,83','Охаси','JPN','2026'],['Баттерфляй 50 м','22,27','Говоров','UKR','2018'],['Баттерфляй 100 м','49,45','Дрессел','USA','2021'],['Баттерфляй 200 м','1:50,34','Милак','HUN','2022'],['Комплекс 200 м','1:52,69','Маршан','FRA','2025'],['Комплекс 400 м','4:02,50','Маршан','FRA','2023']],
+f:[['Вольный стиль 50 м','23,19','Дугласс','USA','2026'],['Вольный стиль 100 м','51,68','Стенберген','NED','2026'],['Вольный стиль 200 м','1:52,23','Титмус','AUS','2024'],['Вольный стиль 400 м','3:54,18','Макинтош','CAN','2025'],['Вольный стиль 800 м','8:04,12','Ледеки','USA','2025'],['Вольный стиль 1500 м','15:20,48','Ледеки','USA','2018'],['На спине 50 м','26,56','Куртис','ITA','2026'],['На спине 100 м','57,13','Смит','USA','2024'],['На спине 200 м','2:03,14','Маккиоун','AUS','2023'],['Брасс 50 м','29,16','Мейлутите','LTU','2023'],['Брасс 100 м','1:04,13','Кинг','USA','2017'],['Брасс 200 м','2:17,55','Чикунова','RUS','2023'],['Баттерфляй 50 м','24,43','Шёстрём','SWE','2014'],['Баттерфляй 100 м','54,33','Уолш','USA','2026'],['Баттерфляй 200 м','2:01,65','Макинтош','CAN','2026'],['Комплекс 200 м','2:05,70','Макинтош','CAN','2025'],['Комплекс 400 м','4:23,65','Макинтош','CAN','2025']]},
+'25':{m:[['Вольный стиль 50 м','19,90','Крукс','CAY','2024'],['Вольный стиль 100 м','44,64','Алекси','USA','2026'],['Вольный стиль 200 м','1:38,42','Маршан','FRA','2026'],['Вольный стиль 400 м','3:31,81','Чжан','CHN','2026'],['На спине 100 м','47,89','Кётце','RSA','2026'],['Баттерфляй 50 м','21,28','Корнев','RUS','2025'],['Комплекс 200 м','1:46,98','Маршан','FRA','2026'],['Комплекс 400 м','3:52,23','Маршан','FRA','2026']],
+f:[['Вольный стиль 50 м','22,57','Дугласс','USA','2026'],['Вольный стиль 100 м','49,47','Дугласс','USA','2026'],['На спине 50 м','25,03','Кёрзан','USA','2026'],['На спине 100 м','53,63','Кёрзан','USA','2026'],['Баттерфляй 50 м','23,62','Уолш','USA','2026'],['Комплекс 200 м','2:00,55','Дугласс','USA','2026']]}};
+
+const ER={'50':{m:[['Вольный стиль 50 м','20,88','Макэвой','GBR','2026'],['Вольный стиль 100 м','46,86','Попович','ROU','2022'],['Вольный стиль 400 м','3:39,96','Мертенс','GER','2025'],['На спине 50 м','23,55','Колесников','RUS','2023'],['На спине 100 м','51,60','Чеккон','ITA','2022'],['Брасс 50 м','25,95','Пити','GBR','2017'],['Брасс 100 м','56,88','Пити','GBR','2019'],['Баттерфляй 100 м','49,48','Милак','HUN','2026']],
+f:[['Вольный стиль 100 м','51,68','Стенберген','NED','2026'],['На спине 50 м','26,56','Куртис','ITA','2026'],['Баттерфляй 50 м','24,43','Шёстрём','SWE','2014']]},'25':{m:[['Вольный стиль 100 м','44,66','Корнев','RUS','2026'],['Баттерфляй 50 м','21,28','Корнев','RUS','2025']],f:[['Вольный стиль 100 м','49,47','Дугласс','USA','2026']]}};
+
+const OG={'50':{m:[['Вольный стиль 50 м','21,07','Дрессел','USA','Токио'],['Вольный стиль 100 м','46,40','Пань','CHN','Париж'],['Вольный стиль 200 м','1:42,96','Фелпс','USA','Пекин'],['Вольный стиль 400 м','3:40,14','Сунь Ян','CHN','Лондон'],['Вольный стиль 800 м','7:38,19','Уиффен','IRL','Париж'],['Вольный стиль 1500 м','14:30,67','Финке','USA','Париж'],['На спине 100 м','51,85','Мёрфи','USA','Рио'],['На спине 200 м','1:53,27','Рылов','RUS','Токио'],['Брасс 100 м','57,13','Пити','GBR','Рио'],['Брасс 200 м','2:05,85','Маршан','FRA','Париж'],['Баттерфляй 100 м','49,45','Дрессел','USA','Токио'],['Баттерфляй 200 м','1:51,21','Маршан','FRA','Париж'],['Комплекс 200 м','1:54,06','Маршан','FRA','Париж'],['Комплекс 400 м','4:02,95','Маршан','FRA','Париж']],
+f:[['Вольный стиль 50 м','23,66','Шёстрём','SWE','Париж'],['Вольный стиль 100 м','51,96','Маккин','AUS','Токио'],['Вольный стиль 200 м','1:53,27','О’Каллахан','AUS','Париж'],['Вольный стиль 400 м','3:56,46','Ледеки','USA','Рио'],['Вольный стиль 800 м','8:04,79','Ледеки','USA','Рио'],['Вольный стиль 1500 м','15:30,02','Ледеки','USA','Париж'],['На спине 100 м','57,28','Смит','USA','Париж'],['На спине 200 м','2:03,73','Маккиоун','AUS','Париж'],['Баттерфляй 100 м','55,38','Уолш','USA','Париж'],['Комплекс 200 м','2:03,03','Макинтош','CAN','Париж']]}};
+
+const HALL=[
+{name:'Майкл Фелпс',country:'США',img:'',bio:'Самый титулованный олимпиец в истории плавания.',medals:'23 золота ОИ',rec:'Мировые рекорды: 100/200 батт, 200/400 компл.'},
+{name:'Кэти Ледеки',country:'США',img:'',bio:'Королева дистанционного плавания, доминирует с 2012 года.',medals:'9 золот ОИ',rec:'МР: 400/800/1500 в/с'},
+{name:'Кейлеб Дрессел',country:'США',img:'',bio:'Спринтер-универсал, 7 золот на ЧМ-2017.',medals:'5 золот ОИ',rec:'МР: 100 батт, 50 в/с'},
+{name:'Косукэ Китадзима',country:'Япония',img:'',bio:'Лучший брассист своего поколения, дважды олимпийский чемпион на 100 и 200 брассом.',medals:'4 золота ОИ',rec:'МР: 100/200 брасс (бывшие)'},
+{name:'Иан Торп',country:'Австралия',img:'',bio:'«Торпедо», доминировал на 200 и 400 вольным в 2000-х.',medals:'5 золот ОИ',rec:'МР: 200/400 в/с (бывшие)'},
+{name:'Мисси Франклин',country:'США',img:'',bio:'В 17 лет взяла 4 золота на ОИ-2012.',medals:'4 золота ОИ',rec:'МР: 200 на спине (бывший)'},
+{name:'Сезар Сьело',country:'Бразилия',img:'',bio:'Первый бразильский олимпийский чемпион в плавании.',medals:'1 золото ОИ',rec:'МР: 50/100 в/с (бывшие)'},
+{name:'Александр Попов',country:'Россия',img:'',bio:'«Русская ракета», 4 олимпийских золота в спринте.',medals:'4 золота ОИ',rec:'МР: 50/100 в/с (бывшие)'},
+{name:'Ребекка Сони',country:'США',img:'',bio:'Олимпийская чемпионка и рекордсменка на 200 брассом.',medals:'1 золото ОИ',rec:'МР: 200 брасс (бывший)'},
+{name:'Райан Лохте',country:'США',img:'',bio:'Универсал, 6 олимпийских золот, мастер комплекса.',medals:'6 золот ОИ',rec:'ЧМ: 200/400 компл.'},
+];
+
+const BGS=['bg-phelps','bg-dressel','bg-ledecky','bg-pool','bg-kitajima','bg-thorpe','bg-franklin','bg-cielo','bg-popov','bg-soni','bg-lochte'];
+const $=id=>document.getElementById(id);
+const sec=s=>{s=String(s||'').trim().replace(',','.');if(!/^(\d+:[0-5]\d|\d+)(\.\d{1,2})?$/.test(s))return 0;return s.split(':').reduce((a,b)=>a*60+ +b,0)};
+const fmt=x=>{let m=Math.floor(x/60),s=(x-m*60).toFixed(2).replace('.',',');return m?m+':'+s.padStart(5,'0'):s};
+const fmtDelta=x=>{const a=Math.abs(x);return (x>0?'+':x<0?'−':'')+a.toFixed(2).replace('.',',')+' с'};
+const key=()=>$('pool').value+$('sex').value;
+
+function norms(){const names=N.filter(n=>!($('pool').value==='50'&&n==='Комплекс 100 м'));const o={};D[key()].split('\n').forEach((l,i)=>o[names[i]]=l.split(' ').map(sec));return o}
+function row(t,a,b,cls){const tr=t.insertRow();tr.insertCell().textContent=a;tr.insertCell().textContent=b;if(cls)tr.className=cls}
+function draw(){
+  const o=norms(),cur=$('dist').value;$('dist').replaceChildren(...Object.keys(o).map(n=>new Option(n)));if(o[cur])$('dist').value=cur;
+  const v=o[$('dist').value],t=sec($('time').value);const i=t?v.findIndex(x=>x&&t<=x+1e-9):-1;
+  let h='',s='';if($('time').value){if(!t)s='Формат: 24,80 или 1:02,50';else{h=i<0?'Без разряда':R[i];let j=(i<0?v.length:i)-1;while(j>=0&&!v[j])j--;s=j>=0?`До «${R[j]}» −${fmt(t-v[j])} с`:i>=0?'Высший норматив':''}}
+  $('res').textContent=h;const sm=document.createElement('small');sm.textContent=s;$('res').append(sm);
+  $('tab').replaceChildren();v.forEach((x,k)=>x&&row($('tab'),R[k],fmt(x),k===i?'hit':''));
+  const recs=readRecords().filter(r=>r.dist===$('dist').value&&r.pool===$('pool').value&&r.sex===$('sex').value).sort((a,b)=>a.seconds-b.seconds);
+  const cmp=$('selfCmp');
+  if(t&&recs.length){const pb=recs[0].seconds;const diff=t-pb;cmp.textContent=diff<=0?`ЛР! (−${fmt(-diff)})`:`ЛР: ${fmt(pb)} · +${fmt(diff)}`;}else cmp.textContent='';
+  updateGoalUI(t,v,i);
+}
+['pool','sex','dist'].forEach(i=>$(i).onchange=draw);$('time').oninput=draw;
+N.forEach(n=>$('cd').add(new Option(n)));
+
+function conv(){const t=sec($('ct').value),c=$('cf').value,d=$('cd').value;const f={'Вольный стиль 400 м':.875,'Вольный стиль 800 м':.875,'Вольный стиль 1500 м':1.006}[d]||1.11;const im=d==='Комплекс 100 м';$('ctab').replaceChildren();if(!t)return;if(im&&c==='50'){row($('ctab'),'Нет в 50 м','');return}const s=c==='50'?t/1.02:c==='y'?t*f:t;row($('ctab'),'50 м',im?'нет':fmt(s*1.02));row($('ctab'),'25 м',fmt(s));row($('ctab'),'25 ярдов',fmt(s/f))}
+['cf','cd','ct'].forEach(i=>$(i).oninput=conv);
+
+let currentRec='wr';
+function getRecData(){return currentRec==='er'?ER:currentRec==='og'?OG:WR}
+function fillWRDist(){const pool=$('wrPool').value,sex=$('wrSex').value;const data=getRecData();const rows=(data[pool]&&data[pool][sex])||[];const dists=[...new Set(rows.map(r=>r[0]))];const cur=$('wrDist').value;$('wrDist').replaceChildren(new Option('Все',''),...dists.map(d=>new Option(d)));if(dists.includes(cur))$('wrDist').value=cur}
+function drawWR(){
+  if(currentRec==='og'){$('wrPool').value='50';$('wrPool').disabled=true}else{$('wrPool').disabled=false}
+  const pool=$('wrPool').value,sex=$('wrSex').value,dist=$('wrDist').value;
+  let rows=(getRecData()[pool]&&getRecData()[pool][sex])||[];
+  if(dist)rows=rows.filter(r=>r[0]===dist);
+  $('wrTab').innerHTML='<tr><th>Дистанция</th><th>Время</th><th>Кто</th><th>Страна</th><th>Дата</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+  $('recNote').textContent=currentRec==='er'?'Европейские рекорды — неполные, сверьте с LEN.':currentRec==='og'?'Олимпийские рекорды — только 50 м.':'Сверка с World Aquatics.';
+}
+['wrPool','wrSex'].forEach(i=>$(i).onchange=()=>{fillWRDist();drawWR()});$('wrDist').onchange=drawWR;
+document.querySelectorAll('#recTabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#recTabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  currentRec=b.dataset.rec;fillWRDist();drawWR();
+}));
+
+function drawNCAA(){
+  const div=$('ncaaDiv').value,sex=$('ncaaSex').value;const rows=(NCAA[div]&&NCAA[div][sex])||[];
+  const cols = div==='d1'?['D1','CSCAA A','CSCAA B'] : div==='d2'?['D2-A','D2-B'] : div==='d3'?['D3-A','D3-2026','D3-B'] : ['NAIA A','NAIA B'];
+  $('ncaaTab').innerHTML='<tr><th>Event</th>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>'+rows.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(x=>`<td><b>${x}</b></td>`).join('')}</tr>`).join('');
+}
+['ncaaDiv','ncaaSex'].forEach(i=>$(i).onchange=drawNCAA);
+
+function drawHall(){
+  $('hallGrid').innerHTML=HALL.map(h=>{
+    const img=h.img?`<img src="${h.img}" alt="${h.name}" loading="lazy">`:`<div style="width:100%;height:100%;display:grid;place-items:center;color:var(--accent);font-weight:800;font-size:2rem">${h.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>`;
+    return `<div class="hall-card"><div class="hall-img">${img}</div><div class="hall-body"><div class="country">${h.country}</div><div class="name">${h.name}</div><div class="bio">${h.bio}</div><div class="medals">${h.medals}</div><div class="rec">${h.rec}</div></div></div>`;
+  }).join('');
+}
+
+/* Goals */
+const GOAL_KEY='swimGoal_v1';
+function loadGoal(){try{return JSON.parse(localStorage.getItem(GOAL_KEY)||'null')}catch(e){return null}}
+function saveGoal(g){localStorage.setItem(GOAL_KEY,JSON.stringify(g))}
+function updateGoalUI(t,v,i){
+  const g=loadGoal();const panel=$('goalPanel');
+  if(!g||g.dist!==$('dist').value||g.pool!==$('pool').value||g.sex!==$('sex').value){panel.hidden=true;return}
+  panel.hidden=false;
+  const target=g.targetSec;
+  $('goalText').textContent=`Цель: ${g.rankName} (${fmt(target)}) · сейчас ${t?fmt(t):'—'}`;
+  if(!t||!target){$('goalFill').style.width='0%';return}
+  const better=t<=target;
+  const start=g.startSec||t*1.1;
+  const pct=better?100:Math.max(0,Math.min(100,((start-t)/(start-target))*100));
+  $('goalFill').style.width=pct+'%';
+  if(better)$('goalText').textContent+=` · достигнуто!`;
+}
+$('setGoalBtn').addEventListener('click',()=>{
+  const o=norms(),v=o[$('dist').value],t=sec($('time').value);
+  const i=t?v.findIndex(x=>x&&t<=x+1e-9):-1;
+  let gi=i<0?v.length-1:Math.max(0,i-1);
+  while(gi>=0&&!v[gi])gi--;
+  if(gi<0){alert('Нет норматива выше');return}
+  saveGoal({dist:$('dist').value,pool:$('pool').value,sex:$('sex').value,rankName:R[gi],targetSec:v[gi],startSec:t||v[gi]*1.2});
+  updateGoalUI(t,v,i);alert('Цель: '+R[gi]+' ('+fmt(v[gi])+')');
+});
+
+/* Modes */
+const bgMap={times:'bg-phelps',me:'bg-ledecky',news:'bg-dressel',set:'bg-pool',v1:'bg-phelps',v7:'bg-dressel',v2:'bg-pool',v4:'bg-dressel',v6:'bg-phelps',v5:'bg-ledecky',v8:'bg-ledecky',v10:'bg-thorpe'};
+function setBg(k){$('bgHall').className='bg-hall '+(bgMap[k]||BGS[Math.floor(Math.random()*BGS.length)])}
+document.querySelectorAll('#modebar button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#modebar button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+    document.querySelectorAll('.mode-panel').forEach(p=>p.hidden=true);
+    $('mode-'+b.dataset.mode).hidden=false;setBg(b.dataset.mode);window.scrollTo(0,0);
+    if(b.dataset.mode==='news')loadNews(false);
+  });
+});
+function setupSub(navId){
+  document.querySelectorAll('#'+navId+' button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('#'+navId+' button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+      const secId=b.dataset.sec,panel=b.closest('.mode-panel');
+      panel.querySelectorAll('section').forEach(s=>s.hidden=true);$(secId).hidden=false;setBg(secId);window.scrollTo(0,0);
+    });
+  });
+}
+setupSub('timesSub');setupSub('meSub');
+
+/* Storage */
+const STORAGE_KEY='swimResultsPremium_v2',WORK_KEY='swimWorkouts_v1',UI_KEY='swimUI_v1';
+const readRecords=()=>{try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]').filter(x=>x&&Number.isFinite(x.seconds)&&x.seconds>0)}catch(e){return[]}};
+const writeRecords=a=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(a));return true}catch(e){return false}};
+const readWorks=()=>{try{return JSON.parse(localStorage.getItem(WORK_KEY)||'[]')}catch(e){return[]}};
+const writeWorks=a=>{try{localStorage.setItem(WORK_KEY,JSON.stringify(a));return true}catch(e){return false}};
+
+function fillRecordDistances(){const pool=$('recordPool').value,old=$('recordDist').value;const names=N.filter(n=>!(pool==='50'&&n==='Комплекс 100 м'));$('recordDist').replaceChildren(...names.map(n=>new Option(n,n)));if(names.includes(old))$('recordDist').value=old}
+function addSavedRecord(data){const arr=readRecords();arr.push({...data,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7)});return writeRecords(arr)}
+function refreshProgress(){
+  const records=readRecords().sort((a,b)=>a.date.localeCompare(b.date));
+  $('totalCount').textContent=records.length;
+  const groups={};records.forEach(r=>{const k=[r.pool,r.sex,r.dist].join('|');groups[k]=Math.min(groups[k]??Infinity,r.seconds)});
+  $('bestCount').textContent=Object.keys(groups).length;
+  $('lastTime').textContent=records.length?fmt(records[records.length-1].seconds):'—';
+  const points=records.filter(r=>r.dist===$('chartDist').value).sort((a,b)=>a.date.localeCompare(b.date));
+  drawLineChart($('progressChart'),points.map(p=>({x:p.date,y:p.seconds})));
+  $('recordList').replaceChildren();
+  if(!records.length){$('recordList').innerHTML='<p class="muted">Пусто</p>';return}
+  records.slice().reverse().forEach(r=>{
+    const item=document.createElement('div');item.className='recordrow';
+    const left=document.createElement('div');
+    left.innerHTML=`<strong>${fmt(r.seconds)} · ${r.dist}</strong><small>${[r.date,r.pool+'м',r.sex==='m'?'М':'Ж',r.note].filter(Boolean).join(' · ')}</small>`;
+    const del=document.createElement('button');del.className='danger';del.textContent='×';del.style.cssText='width:auto;min-width:34px;margin:0';
+    del.onclick=()=>{writeRecords(readRecords().filter(x=>x.id!==r.id));refreshProgress()};
+    item.append(left,del);$('recordList').append(item);
+  });
+}
+
+/* Линейный график: ось Y инвертирована — меньше время = выше точка.
+   Цена деления 5 секунд. Каждая точка имеет <title> (tooltip) и увеличенный
+   невидимый круг-хитбокс, чтобы наведение ловилось и на последней точке. */
+function drawLineChart(host,points){
+  host.replaceChildren();
+  if(points.length<2){host.innerHTML='<div class="chart-empty">Мало данных</div>';return}
+
+  const W=760,H=200,L=52,R=16,T=16,B=40;
+  const vals=points.map(p=>p.y);
+  const lo=Math.min(...vals), hi=Math.max(...vals);
+  /* Шаг 5 секунд. Расширяем диапазон до кратных 5. */
+  const step=5;
+  const yMin=Math.floor(lo/step)*step;
+  const yMax=Math.ceil(hi/step)*step;
+  /* Если все равны — добавляем запас. */
+  const top = yMax===yMin ? yMax+step : yMax;
+  const bottom = yMax===yMin ? yMin-step : yMin;
+
+  /* Инвертируем: время меньше → координата Y меньше → выше на экране. */
+  const x=i=>L+i*(W-L-R)/(points.length-1);
+  const y=v=>T+((v-bottom)/(top-bottom))*(H-T-B);
+
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+
+  /* Сетка + подписи Y с шагом 5 */
+  for(let v=bottom; v<=top+1e-9; v+=step){
+    const yy=y(v);
+    const line=document.createElementNS(ns,'line');
+    line.setAttribute('x1',L);line.setAttribute('x2',W-R);
+    line.setAttribute('y1',yy);line.setAttribute('y2',yy);
+    line.setAttribute('stroke','#1e334d');
+    line.setAttribute('stroke-dasharray',v===bottom||v===top?'':'3 4');
+    svg.append(line);
+    const lbl=document.createElementNS(ns,'text');
+    lbl.setAttribute('x',L-6);lbl.setAttribute('y',yy+3);
+    lbl.setAttribute('text-anchor','end');lbl.setAttribute('font-size','10');lbl.setAttribute('fill','#8fa8c0');
+    lbl.textContent=fmt(v);
+    svg.append(lbl);
+  }
+
+  /* Полилиния */
+  const poly=document.createElementNS(ns,'polyline');
+  poly.setAttribute('fill','none');poly.setAttribute('stroke','#4fd1e0');
+  poly.setAttribute('stroke-width','2.5');poly.setAttribute('stroke-linejoin','round');
+  poly.setAttribute('points',points.map((p,i)=>`${x(i)},${y(p.y)}`).join(' '));
+  svg.append(poly);
+
+  /* Точки + подписи + хитбокс */
+  points.forEach((p,i)=>{
+    const cx=x(i), cy=y(p.y);
+    /* Видимая точка */
+    const c=document.createElementNS(ns,'circle');
+    c.setAttribute('cx',cx);c.setAttribute('cy',cy);
+    c.setAttribute('r','4');c.setAttribute('fill','#7b8fff');
+    c.setAttribute('stroke','#eaf4ff');c.setAttribute('stroke-width','1.5');
+    /* tooltip на видимой точке */
+    const t1=document.createElementNS(ns,'title');
+    t1.textContent=`${p.x}\nВремя: ${fmt(p.y)}`;
+    c.append(t1);
+    svg.append(c);
+    /* Невидимый увеличенный хитбокс — ловит наведение даже на последней точке */
+    const hit=document.createElementNS(ns,'circle');
+    hit.setAttribute('cx',cx);hit.setAttribute('cy',cy);
+    hit.setAttribute('r','14');hit.setAttribute('fill','transparent');
+    hit.style.cursor='pointer';
+    const t2=document.createElementNS(ns,'title');
+    t2.textContent=`${p.x}\nВремя: ${fmt(p.y)}`;
+    hit.append(t2);
+    svg.append(hit);
+  });
+
+  /* Подпись дат под точками (первая/последняя) */
+  if(points.length>=2){
+    const first=document.createElementNS(ns,'text');
+    first.setAttribute('x',x(0));first.setAttribute('y',H-12);
+    first.setAttribute('text-anchor','start');first.setAttribute('font-size','10');first.setAttribute('fill','#8fa8c0');
+    first.textContent=points[0].x;
+    svg.append(first);
+    const last=document.createElementNS(ns,'text');
+    last.setAttribute('x',x(points.length-1));last.setAttribute('y',H-12);
+    last.setAttribute('text-anchor','end');last.setAttribute('font-size','10');last.setAttribute('fill','#8fa8c0');
+    last.textContent=points[points.length-1].x;
+    svg.append(last);
+  }
+
+  host.append(svg);
+}
+
+$('saveCurrent').addEventListener('click',()=>{
+  const seconds=sec($('time').value);
+  if(!seconds){const sm=$('res').querySelector('small');if(sm)sm.textContent='Введи время';return}
+  if(addSavedRecord({date:new Date().toISOString().slice(0,10),seconds,pool:$('pool').value,sex:$('sex').value,dist:$('dist').value,note:'Калькулятор'})){
+    const sm=$('res').querySelector('small');if(sm)sm.textContent='Сохранено';refreshProgress();
+  }
+});
+$('recordPool').addEventListener('change',fillRecordDistances);$('recordSex').addEventListener('change',fillRecordDistances);
+$('chartDist').addEventListener('change',refreshProgress);
+$('addRecord').addEventListener('click',()=>{const seconds=sec($('recordTime').value),date=$('recordDate').value;if(!seconds||!date){$('recordStatus').textContent='Время и дата';return}if(addSavedRecord({date,seconds,pool:$('recordPool').value,sex:$('recordSex').value,dist:$('recordDist').value,note:$('recordNote').value.trim()})){$('recordStatus').textContent='OK';$('recordTime').value='';$('recordNote').value='';refreshProgress()}});
+$('clearRecords').addEventListener('click',()=>{if(confirm('Удалить историю?')){writeRecords([]);refreshProgress()}});
+$('exportCSV').addEventListener('click',()=>{const rows=readRecords();const csv=[['Дата','Сек','Время','Бассейн','Пол','Дистанция','Заметка'],...rows.map(r=>[r.date,r.seconds,fmt(r.seconds),r.pool,r.sex,r.dist,r.note])].map(a=>a.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='swim-results.csv';a.click()});
+
+/* Workouts */
+let lastParsed=null;
+function parseWorkoutText(text){
+  const lines=text.split(/\n|;/).map(l=>l.trim()).filter(Boolean);
+  let totalMeters=0;const details=[];
+  lines.forEach(line=>{
+    let found=false;const re=/(\d+)\s*[xх×\*]\s*(\d+)/gi;let m;
+    while((m=re.exec(line))!==null){const sets=+m[1],dist=+m[2];if(sets>0&&dist>0&&dist<=1500){totalMeters+=sets*dist;details.push(`${sets}×${dist}=${sets*dist}м`);found=true}}
+    if(!found){const singles=line.match(/\b(\d{2,4})\b/g);if(singles)singles.forEach(s=>{const d=+s;if(d>=25&&d<=3000&&d%25===0){totalMeters+=d;details.push(d+'м')}})}
+  });
+  return{totalMeters,details,estMinutes:totalMeters>0?Math.round((totalMeters/100)*1.35):0,raw:text.trim()};
+}
+document.querySelectorAll('.tplBtn').forEach(b=>b.addEventListener('click',()=>{$('workText').value=b.dataset.tpl}));
+$('parseWork').addEventListener('click',()=>{const text=$('workText').value;if(!text.trim()){alert('Вставь текст');return}lastParsed=parseWorkoutText(text);const box=$('parseResult');box.hidden=false;if(!lastParsed.totalMeters){box.textContent='Не распознано';$('saveParsedWrap').hidden=true}else{box.textContent=`Объём: ${lastParsed.totalMeters} м · ≈${lastParsed.estMinutes} мин\n`+lastParsed.details.join('\n');$('saveParsedWrap').hidden=false}});
+$('clearParse').addEventListener('click',()=>{$('workText').value='';$('parseResult').hidden=true;$('saveParsedWrap').hidden=true;lastParsed=null});
+$('saveParsed').addEventListener('click',()=>{if(!lastParsed||!lastParsed.totalMeters)return;const date=$('workDate').value||new Date().toISOString().slice(0,10);if(writeWorks([...readWorks(),{id:Date.now().toString(36),date,meters:lastParsed.totalMeters,minutes:lastParsed.estMinutes,note:lastParsed.raw.slice(0,100),source:'parsed'}])){$('workText').value='';$('parseResult').hidden=true;$('saveParsedWrap').hidden=true;lastParsed=null;refreshWorks()}});
+$('addWork').addEventListener('click',()=>{const meters=+$('workMeters').value,minutes=+$('workMinutes').value,date=$('workDate').value;if(!meters||!date){alert('Дата и метры');return}if(writeWorks([...readWorks(),{id:Date.now().toString(36),date,meters,minutes:minutes||Math.round((meters/100)*1.35),note:$('workNote').value.trim(),source:'manual'}])){$('workMeters').value='';$('workMinutes').value='';$('workNote').value='';refreshWorks()}});
+function refreshWorks(){
+  const works=readWorks().sort((a,b)=>b.date.localeCompare(a.date));
+  const total=works.reduce((s,w)=>s+(w.meters||0),0);
+  $('volTotal').textContent=total.toLocaleString('ru-RU')+' м';
+  const weekAgo=new Date();weekAgo.setDate(weekAgo.getDate()-7);
+  const weekM=works.filter(w=>w.date>=weekAgo.toISOString().slice(0,10)).reduce((s,w)=>s+(w.meters||0),0);
+  $('volWeek').textContent=weekM.toLocaleString('ru-RU')+' м';
+  const days={};for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days[d.toISOString().slice(0,10)]=0}
+  works.forEach(w=>{if(days[w.date]!=null)days[w.date]+=w.meters||0});
+  /* недельный график — тоже линейный, но для объёма: больше = выше */
+  drawSimpleBarChart($('weekChart'),Object.entries(days));
+  const list=$('workList');list.replaceChildren();
+  if(!works.length){list.innerHTML='<p class="muted">Пусто</p>';return}
+  works.forEach(w=>{
+    const item=document.createElement('div');item.className='workrow';
+    const left=document.createElement('div');
+    left.innerHTML=`<strong>${w.meters} м${w.minutes?` · ~${w.minutes} мин`:''}</strong><small>${[w.date,w.note,w.source==='parsed'?'(текст)':''].filter(Boolean).join(' · ')}</small>`;
+    const del=document.createElement('button');del.className='danger';del.textContent='×';del.style.cssText='width:auto;min-width:34px;margin:0';
+    del.onclick=()=>{writeWorks(readWorks().filter(x=>x.id!==w.id));refreshWorks()};
+    item.append(left,del);list.append(item);
+  });
+}
+/* Простая столбчатая для объёма тренировок по дням */
+function drawSimpleBarChart(host,entries){
+  host.replaceChildren();
+  const max=Math.max(1,...entries.map(([,v])=>v));
+  if(!max){host.innerHTML='<div class="chart-empty">Нет данных</div>';return}
+  const W=760,H=140,L=40,R=14,T=12,B=28;
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const bw=(W-L-R)/entries.length*0.6;
+  entries.forEach(([date,v],i)=>{
+    const cx=L+(i+0.5)*(W-L-R)/entries.length;
+    const h=v/max*(H-T-B);
+    const rect=document.createElementNS(ns,'rect');
+    rect.setAttribute('x',cx-bw/2);rect.setAttribute('y',H-B-h);
+    rect.setAttribute('width',bw);rect.setAttribute('height',Math.max(h,1));
+    rect.setAttribute('fill','#4fd1e0');rect.setAttribute('rx','3');
+    const t=document.createElementNS(ns,'title');
+    t.textContent=`${date}\n${v} м`;
+    rect.append(t);svg.append(rect);
+    const lbl=document.createElementNS(ns,'text');
+    lbl.setAttribute('x',cx);lbl.setAttribute('y',H-8);
+    lbl.setAttribute('text-anchor','middle');lbl.setAttribute('font-size','9');lbl.setAttribute('fill','#8fa8c0');
+    lbl.textContent=date.slice(5);
+    svg.append(lbl);
+  });
+  host.append(svg);
+}
+$('clearWorks').addEventListener('click',()=>{if(confirm('Удалить все?')){writeWorks([]);refreshWorks()}});
+$('exportWorkCSV').addEventListener('click',()=>{const rows=readWorks();const csv=[['Дата','Метры','Минуты','Заметка'],...rows.map(r=>[r.date,r.meters,r.minutes,r.note])].map(a=>a.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='swim-workouts.csv';a.click()});
+
+/* News */
+async function loadNews(force){
+  const box=$('newsLive'),st=$('newsStatus');st.textContent='Загрузка…';
+  try{
+    const url='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://swimswam.com/feed');
+    const r=await fetch(url);const j=await r.json();
+    if(j.status!=='ok'||!j.items||!j.items.length)throw new Error('empty');
+    box.innerHTML=j.items.slice(0,8).map(it=>`<div class="newsitem"><div><strong><a href="${it.link}" target="_blank" rel="noopener">${it.title}</a></strong><small>${(it.pubDate||'').slice(0,16)}</small></div></div>`).join('');
+    st.textContent='Обновлено';
+  }catch(e){box.innerHTML='<p class="muted">Не удалось загрузить (CORS/API).</p>';st.textContent='Офлайн'}
+}
+$('refreshNews').addEventListener('click',()=>loadNews(true));
+
+/* Tools */
+$('calcPace').addEventListener('click',()=>{const d=Number($('paceDist').value),t=sec($('paceTime').value);$('paceResult').textContent=d>0&&t?fmt(t*100/d)+' / 100 м':'—'});
+$('calcRelay').addEventListener('click',()=>{const vals=[...document.querySelectorAll('.leg')].map(x=>sec(x.value));$('relayResult').textContent=vals.every(Boolean)?fmt(vals.reduce((a,b)=>a+b,0)):'—'});
+$('calcFina').addEventListener('click',()=>{const t=sec($('finaTime').value),b=+$('finaBase').value;if(!t||!b){$('finaResult').textContent='Нужны время и база WR';return}$('finaResult').textContent=Math.round(1000*Math.pow(b/t,3))+' pts'});
+
+/* Settings */
+function loadUI(){try{const u=JSON.parse(localStorage.getItem(UI_KEY)||'{}');if(u.light)document.body.classList.add('light');if(u.large)document.body.classList.add('large');$('togTheme').textContent=u.light?'Вкл':'Выкл';$('togLarge').textContent=u.large?'Вкл':'Выкл'}catch(e){}}
+function saveUI(){localStorage.setItem(UI_KEY,JSON.stringify({light:document.body.classList.contains('light'),large:document.body.classList.contains('large')}))}
+$('togTheme').addEventListener('click',()=>{document.body.classList.toggle('light');$('togTheme').textContent=document.body.classList.contains('light')?'Вкл':'Выкл';saveUI()});
+$('togLarge').addEventListener('click',()=>{document.body.classList.toggle('large');$('togLarge').textContent=document.body.classList.contains('large')?'Вкл':'Выкл';saveUI()});
+$('rndBg').addEventListener('click',()=>{$('bgHall').className='bg-hall '+BGS[Math.floor(Math.random()*BGS.length)]});
+$('exportAll').addEventListener('click',()=>{const data={results:readRecords(),workouts:readWorks(),goal:loadGoal()};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='swim-backup.json';a.click()});
+$('importAllBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.results)writeRecords(data.results);if(data.workouts)writeWorks(data.workouts);if(data.goal)saveGoal(data.goal);refreshProgress();refreshWorks();alert('Импорт OK')}catch(err){alert('Ошибка файла')}e.target.value=''});
+
+/* Init */
+$('recordDate').value=new Date().toISOString().slice(0,10);$('workDate').value=new Date().toISOString().slice(0,10);
+fillRecordDistances();$('chartDist').replaceChildren(...N.map(n=>new Option(n,n)));
+loadUI();
+try{draw()}catch(e){console.error(e)}
+try{fillWRDist();drawWR()}catch(e){console.error(e)}
+try{drawNCAA()}catch(e){console.error(e)}
+try{drawHall()}catch(e){console.error(e)}
+refreshProgress();refreshWorks();
+</script>
+</body>
+</html>
